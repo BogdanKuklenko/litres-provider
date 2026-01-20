@@ -1,0 +1,17 @@
+services:
+  litres-provider:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: litres-provider
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: "Europe/Moscow"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
